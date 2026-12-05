@@ -1,0 +1,120 @@
+name: risq
+services:
+  quantum-postgres:
+    image: postgres:16-alpine
+    command: ["postgres", "-c", "timezone=Europe/Moscow", "-c", "log_timezone=Europe/Moscow"]
+    environment:
+      POSTGRES_DB: quantum
+      POSTGRES_USER: quantum
+      POSTGRES_PASSWORD: ${QUANTUM_POSTGRES_PASSWORD:-quantum}
+    volumes:
+      - quantum-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U quantum -d quantum"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  quantum:
+    build:
+      context: ./modules/curves
+      dockerfile: Dockerfile
+    command: ["uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    environment:
+      DATABASE_URL: postgresql+psycopg://quantum:${QUANTUM_POSTGRES_PASSWORD:-quantum}@quantum-postgres:5432/quantum
+      REDIS_HOST: redis
+      TZ: Europe/Moscow
+    depends_on:
+      quantum-postgres: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+    # Uncomment for direct Quantum Swagger debugging:
+    # ports: ["8001:8000"]
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-npv}
+      POSTGRES_USER: ${POSTGRES_USER:-npv}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-npv}
+    volumes:
+      - npv-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-npv} -d ${POSTGRES_DB:-npv}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes: [npv-redis:/data]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  backend:
+    image: risq-backend:local
+    build:
+      context: ./modules/analytics
+      dockerfile: backend/Dockerfile
+      args:
+        NOSNITCHES_SHA: ${NOSNITCHES_SHA:-77ca4571e2b355b75919efa6259b9e559c9d1121}
+    env_file:
+      - path: .env
+        required: false
+    environment: &risq-environment
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-npv}:${POSTGRES_PASSWORD:-npv}@postgres:5432/${POSTGRES_DB:-npv}
+      REDIS_URL: redis://redis:6379/0
+      TASK_MODE: rq
+      CFGEN_BIN: /opt/cfgen/cfgen
+      ARTIFACTS_DIR: /app/artifacts
+      QUANTUM_BASE_URL: ${QUANTUM_BASE_URL:-http://quantum:8000}
+      QUANTUM_SHA: ${QUANTUM_SHA:-3f0bbfee881014f2101a5beaca65d95a32156817}
+      NOSNITCHES_SHA: ${NOSNITCHES_SHA:-77ca4571e2b355b75919efa6259b9e559c9d1121}
+    volumes:
+      - npv-artifacts:/app/artifacts
+    depends_on:
+      postgres: {condition: service_healthy}
+      redis: {condition: service_healthy}
+    command: ["sh", "-c", "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+
+  worker:
+    image: risq-backend:local
+    pull_policy: never
+    env_file:
+      - path: .env
+        required: false
+    environment: *risq-environment
+    volumes:
+      - npv-artifacts:/app/artifacts
+    depends_on:
+      backend: {condition: service_healthy}
+      redis: {condition: service_healthy}
+    command: ["python", "-m", "app.worker"]
+
+  frontend:
+    build:
+      context: ./modules/analytics
+      dockerfile: frontend/Dockerfile
+    depends_on:
+      backend: {condition: service_healthy}
+      quantum: {condition: service_healthy}
+    ports:
+      - "3000:80"
+
+volumes:
+  npv-postgres:
+  quantum-postgres:
+  npv-redis:
+  npv-artifacts:
