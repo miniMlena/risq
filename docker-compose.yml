@@ -7,14 +7,12 @@ services:
       POSTGRES_DB: quantum
       POSTGRES_USER: quantum
       POSTGRES_PASSWORD: ${QUANTUM_POSTGRES_PASSWORD:-quantum}
-    volumes:
-      - quantum-postgres:/var/lib/postgresql/data
+    volumes: [quantum-postgres:/var/lib/postgresql/data]
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U quantum -d quantum"]
       interval: 5s
       timeout: 3s
       retries: 20
-
   quantum:
     build:
       context: ./modules/curves
@@ -22,6 +20,12 @@ services:
     command: ["uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "8000"]
     environment:
       DATABASE_URL: postgresql+psycopg://quantum:${QUANTUM_POSTGRES_PASSWORD:-quantum}@quantum-postgres:5432/quantum
+      ASSISTANT_PROVIDER: ${ASSISTANT_PROVIDER:-yandex}
+      YANDEX_API_KEY: ${YANDEX_API_KEY:-}
+      YANDEX_FOLDER_ID: ${YANDEX_FOLDER_ID:-}
+      YANDEX_MODEL: ${YANDEX_MODEL:-aliceai-llm-flash}
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+      DEEPSEEK_MODEL: ${DEEPSEEK_MODEL:-deepseek-flash}
       REDIS_HOST: redis
       TZ: Europe/Moscow
     depends_on:
@@ -31,23 +35,20 @@ services:
       interval: 10s
       timeout: 5s
       retries: 20
-    # Uncomment for direct Quantum Swagger debugging:
+    # To debug directly from browser, uncomment:
     # ports: ["8001:8000"]
-
   postgres:
     image: postgres:16-alpine
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-npv}
       POSTGRES_USER: ${POSTGRES_USER:-npv}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-npv}
-    volumes:
-      - npv-postgres:/var/lib/postgresql/data
+    volumes: [npv-postgres:/var/lib/postgresql/data]
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-npv} -d ${POSTGRES_DB:-npv}"]
       interval: 5s
       timeout: 3s
       retries: 20
-
   redis:
     image: redis:7-alpine
     command: ["redis-server", "--appendonly", "yes"]
@@ -57,14 +58,13 @@ services:
       interval: 5s
       timeout: 3s
       retries: 20
-
   backend:
     image: risq-backend:local
     build:
       context: ./modules/analytics
       dockerfile: backend/Dockerfile
       args:
-        NOSNITCHES_SHA: ${NOSNITCHES_SHA:-77ca4571e2b355b75919efa6259b9e559c9d1121}
+        NOSNITCHES_SHA: ${NOSNITCHES_SHA:-23bbcb18969c74f45579c2dea962bc70bb56af96}
     env_file:
       - path: .env
         required: false
@@ -75,10 +75,9 @@ services:
       CFGEN_BIN: /opt/cfgen/cfgen
       ARTIFACTS_DIR: /app/artifacts
       QUANTUM_BASE_URL: ${QUANTUM_BASE_URL:-http://quantum:8000}
-      QUANTUM_SHA: ${QUANTUM_SHA:-3f0bbfee881014f2101a5beaca65d95a32156817}
-      NOSNITCHES_SHA: ${NOSNITCHES_SHA:-77ca4571e2b355b75919efa6259b9e559c9d1121}
-    volumes:
-      - npv-artifacts:/app/artifacts
+      QUANTUM_SHA: ${QUANTUM_SHA:-b2ba2d72308e2e12385041ad3582c22c6cd1eef9}
+      NOSNITCHES_SHA: ${NOSNITCHES_SHA:-23bbcb18969c74f45579c2dea962bc70bb56af96}
+    volumes: [npv-artifacts:/app/artifacts]
     depends_on:
       postgres: {condition: service_healthy}
       redis: {condition: service_healthy}
@@ -88,7 +87,6 @@ services:
       interval: 10s
       timeout: 5s
       retries: 20
-
   worker:
     image: risq-backend:local
     pull_policy: never
@@ -96,13 +94,11 @@ services:
       - path: .env
         required: false
     environment: *risq-environment
-    volumes:
-      - npv-artifacts:/app/artifacts
+    volumes: [npv-artifacts:/app/artifacts]
     depends_on:
       backend: {condition: service_healthy}
       redis: {condition: service_healthy}
     command: ["python", "-m", "app.worker"]
-
   frontend:
     build:
       context: ./modules/analytics
@@ -110,9 +106,7 @@ services:
     depends_on:
       backend: {condition: service_healthy}
       quantum: {condition: service_healthy}
-    ports:
-      - "3000:80"
-
+    ports: ["3000:80"]
 volumes:
   npv-postgres:
   quantum-postgres:

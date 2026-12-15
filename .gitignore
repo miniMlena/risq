@@ -5,3 +5,7 @@ __pycache__/
 .pytest_cache/
 *.log
 .DS_Store
+
+# Expert-provided datasets are not automatically published in a public repository.
+reference/fixtures/
+reference/out/
