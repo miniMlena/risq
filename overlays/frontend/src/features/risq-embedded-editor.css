@@ -1,0 +1,21 @@
+.app-layout > .topbar,
+.app-layout .page-heading,
+.app-layout .page-footer,
+.app-layout .section-index,
+.app-layout .section-heading .eyebrow {
+  display: none;
+}
+
+.app-layout main {
+  padding: 3px 4px 1.5rem;
+}
+
+.app-layout .workspace-grid {
+  grid-template-columns: minmax(15rem, 0.9fr) minmax(0, 2fr);
+}
+
+@media (max-width: 760px) {
+  .app-layout .workspace-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

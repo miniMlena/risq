@@ -8,6 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 MODULES = ROOT / 'modules'
+CURVES_UI_SHA = 'b2ba2d72308e2e12385041ad3582c22c6cd1eef9'
 SOURCES = {
     'analytics': ('https://github.com/nikitapantyukhin/npv-analytics.git', '6836b5be7a0c12f946e6aec47781e571f5fdacae'),
     'curves': ('https://github.com/miniMlena/QuantumTeam.git', '3f0bbfee881014f2101a5beaca65d95a32156817'),
@@ -18,6 +19,14 @@ def run(*args: str) -> str:
     print('+', ' '.join(args), flush=True)
     return subprocess.check_output(args, text=True, cwd=ROOT).strip()
 
+def fetch_revision(destination: Path, sha: str) -> None:
+    revision = subprocess.run(
+        ['git', '-C', str(destination), 'cat-file', '-e', f'{sha}^{{tree}}'],
+        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=False,
+    )
+    if revision.returncode != 0:
+        run('git', '-C', str(destination), 'fetch', 'origin', sha)
+
 def install(name: str, url: str, sha: str, update: bool) -> None:
     destination = MODULES / name
     if not (destination / '.git').exists():
@@ -26,11 +35,38 @@ def install(name: str, url: str, sha: str, update: bool) -> None:
         run('git', 'clone', url, str(destination))
     if update:
         run('git', '-C', str(destination), 'fetch', 'origin')
+    fetch_revision(destination, sha)
     # Checkout a detached immutable upstream revision; never silently track main.
     run('git', '-C', str(destination), 'checkout', '--detach', sha)
     current = run('git', '-C', str(destination), 'rev-parse', 'HEAD')
     if current != sha:
         raise RuntimeError(f'{name}: unexpected SHA {current}')
+
+def patch_curves_ui() -> None:
+    curves = MODULES / 'curves'
+    static = curves / 'src/api/static'
+    fetch_revision(curves, CURVES_UI_SHA)
+
+    def asset(name: str) -> bytes:
+        return subprocess.check_output(
+            ['git', '-C', str(curves), 'show', f'{CURVES_UI_SHA}:src/api/static/{name}'],
+        )
+
+    # Risq uses the editor and its summary from this revision; the assistant
+    # depends on a separate API that is not part of this deployment.
+    html = asset('curves-ui.html').decode('utf-8')
+    editor, assistant, _ = html.partition('  <button id="assistant-toggle"')
+    if not assistant:
+        raise RuntimeError('Unexpected QuantumTeam editor markup')
+    editor = editor.replace('<link rel="stylesheet" href="/assistant-drawer.css">', '')
+    editor = editor.replace('Загружаем сохранённые кривые…', 'Выберите торговую дату или загрузите CSV.')
+    editor += '  <script src="/curves-ui.js"></script><script src="/ui-shell.js"></script>\n</body></html>\n'
+    editor_js = asset('curves-ui.js').decode('utf-8').partition('\n// Чат читает')[0]
+    (static / 'curves-ui.html').write_text(editor, 'utf-8')
+    (static / 'curves-ui.js').write_text(editor_js, 'utf-8')
+    (static / 'curves-ui.css').write_bytes(asset('curves-ui.css'))
+    for name in ('ui-shell.js', 't1.png', 'favicon.ico'):
+        (static / name).write_bytes(asset(name))
 
 def patch_analytics() -> None:
     base = MODULES / 'analytics' / 'frontend'
@@ -103,6 +139,7 @@ def main() -> None:
     MODULES.mkdir(exist_ok=True)
     for name, (url, sha) in SOURCES.items():
         install(name, url, sha, args.update)
+    patch_curves_ui()
     patch_analytics()
     print('\nRisq ready. Run: docker compose up -d --build')
 

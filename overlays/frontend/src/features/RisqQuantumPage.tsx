@@ -1,17 +1,38 @@
 import {Link} from 'react-router-dom'
-import {ExternalLink, Info} from 'lucide-react'
+import type {SyntheticEvent} from 'react'
+import {ExternalLink} from 'lucide-react'
 import {PageHeader} from '../components/ui'
+import embeddedEditorStyle from './risq-embedded-editor.css?url'
+
+function styleEmbeddedEditor({currentTarget}: SyntheticEvent<HTMLIFrameElement>) {
+  const document = currentTarget.contentDocument
+  if (!document) return
+  const style = document.createElement('link')
+  style.rel = 'stylesheet'
+  style.href = new URL(embeddedEditorStyle, window.location.href).href
+  document.head.append(style)
+}
 
 export function RisqQuantumPage() {
- return <>
-   <PageHeader crumb="RISQ / CURVE ENGINE" title="Редактор кривых MOEX"
-     description="Исходные коэффициенты, история снимков, шесть стресс-сценариев, пользовательские сценарии и импорт CSV из QuantumTeam"/>
-   <div className="flex flex-wrap justify-between gap-3 items-center mb-4">
-     <p className="text-xs text-muted flex gap-2 items-center"><Info size={16}/>
-       Этот раздел использует оригинальный интерфейс и API QuantumTeam без потери функциональности.</p>
-     <div className="flex gap-3"><Link to="/curves" className="text-lime text-xs">Срочные кривые и NPV →</Link>
-       <a href="/quantum/curves-ui.html" target="_blank" rel="noopener noreferrer" className="text-lime flex gap-1 text-xs items-center">Открыть отдельно <ExternalLink size={13}/></a></div>
-   </div>
-   <iframe className="risq-frame" title="QuantumTeam Curve Engine" src="/quantum/curves-ui.html"/>
- </>
+  return <>
+    <PageHeader
+      crumb="QuantumTeam"
+      title="Редактор кривых MOEX"
+      description="Загружайте кривые доходности, сравнивайте сценарии и экспортируйте ставки."
+      actions={
+        <>
+          <Link to="/curves" className="risq-link-button">Кривые и NPV</Link>
+          <a href="/quantum/curves-ui.html" target="_blank" rel="noopener noreferrer" className="risq-link-button">
+            Открыть отдельно <ExternalLink size={15} aria-hidden="true" />
+          </a>
+        </>
+      }
+    />
+    <iframe
+      className="risq-frame"
+      title="Кривые доходности и стресс-сценарии QuantumTeam"
+      src="/quantum/curves-ui.html"
+      onLoad={styleEmbeddedEditor}
+    />
+  </>
 }
