@@ -53,28 +53,16 @@ def patch_analytics() -> None:
             '    <Route path="/quantum-editor" element={<RisqQuantumPage />} />')
     app_path.write_text(app, 'utf-8')
 
-    side_path = base / 'src/components/layout/Sidebar.tsx'
-    side = side_path.read_text('utf-8')
-    if "path: '/calculator'" not in side:
-        side = side.replace("{path: '/generator', icon: Sparkles, label: 'Генератор сделок'},",
-        "{path: '/generator', icon: Sparkles, label: 'Генератор сделок'},\n"
-        "  {path: '/calculator', icon: Briefcase, label: 'Калькулятор'},")
-    if "path: '/quantum-editor'" not in side:
-        side = side.replace("{path: '/curves', icon: ChartSpline, label: 'Кривые ставок'},",
-        "{path: '/curves', icon: ChartSpline, label: 'Кривые и дисконтирование'},\n"
-        "  {path: '/quantum-editor', icon: ChartSpline, label: 'Редактор кривых MOEX'},")
-    side = side.replace("NPV<span className=\"text-lime\">·</span><span className=\"text-muted font-semibold\">Analytics</span>",
-                        "Risq<span className=\"text-lime\">.</span><span className=\"text-muted font-semibold text-xs\">Risk Platform</span>")
-    side = side.replace('Проект · Спринт 03', 'Risq · Integrated Platform')
-    side = side.replace('Команда «пацаны»', 'CF · MOEX · NPV · Analytics')
-    side_path.write_text(side, 'utf-8')
-
-    layout_path = base / 'src/components/Layout.tsx'
-    layout = layout_path.read_text('utf-8').replace('NPV Analytics · Спринт 03', 'Risq · Economic Capital')
-    layout_path.write_text(layout, 'utf-8')
-
     ui_path = base / 'src/components/ui/index.tsx'
-    ui = ui_path.read_text('utf-8').replace('NPV Analytics <span', 'Risq <span')
+    ui = ui_path.read_text('utf-8')
+    for brand in ('NPV Analytics', 'Risq'):
+        ui = ui.replace(
+            '<div className="text-[10px] font-bold tracking-[0.16em] text-faint uppercase mb-2">\n'
+            f'          {brand} <span className="text-faint/50 mx-1">/</span> {{crumb}}\n'
+            '        </div>',
+            '<div className="risq-page-crumb">{crumb}</div>',
+        )
+    ui = ui.replace('flex items-center gap-2.5 shrink-0', 'flex flex-wrap items-center gap-2.5')
     ui_path.write_text(ui, 'utf-8')
 
     main_path = base / 'src/main.tsx'
@@ -84,20 +72,29 @@ def patch_analytics() -> None:
     main_path.write_text(main, 'utf-8')
 
     index_path = base / 'index.html'
-    index = index_path.read_text('utf-8').replace('NPV Analytics', 'Risq — Economic Capital').replace('content="#0C0C0C"', 'content="#091527"')
+    index = index_path.read_text('utf-8').replace('NPV Analytics', 'Risq — Economic Capital')
+    index = index.replace('content="#0C0C0C"', 'content="#eaf7fc"').replace('content="#091527"', 'content="#eaf7fc"')
     index_path.write_text(index, 'utf-8')
 
-    theme_path = base / 'src/components/charts/chartTheme.ts'
-    theme = theme_path.read_text('utf-8')
-    substitutions = {
-        '#C6F24E': '#42A5FF', '#4ADE80': '#2DD4BF', '#5B6B4F': '#1D78D6',
-        '#A8D432': '#1D78D6', 'rgba(198,242,78,0.25)': 'rgba(66,165,255,0.25)',
-        'rgba(198,242,78,0)': 'rgba(66,165,255,0)',
-        'rgba(198,242,78,0.35)': 'rgba(66,165,255,0.35)',
+    color_updates = {
+        'src/components/charts/chartTheme.ts': {
+            '#C6F24E': '#0088b9', '#42A5FF': '#0088b9', '#4ADE80': '#147357', '#2DD4BF': '#147357',
+            '#5B6B4F': '#005675', '#1D78D6': '#005675', '#E5E7EB': '#587987',
+            '#FB7185': '#b52e4b', '#FBBF24': '#a46b1c', '#6B7280': '#506178',
+            '#1F1F1F': '#ffffff', '#F5F5F5': '#101c2c', '#0C0C0C': '#ffffff',
+            'rgba(255,255,255,0.05)': '#d5e7ee', 'rgba(255,255,255,0.1)': '#cddce5',
+            'rgba(198,242,78,': 'rgba(0, 136, 185,', 'rgba(66,165,255,': 'rgba(0, 136, 185,',
+        },
+        'src/components/ui/button.tsx': {'bg-[#242424]': 'bg-card'},
+        'src/features/IntegrationsPage.tsx': {'bg-[#242424]': 'bg-card', 'bg-[#0A0A0A]': 'bg-card2'},
+        'src/features/OverviewPage.tsx': {"borderColor: '#171717'": "borderColor: '#ffffff'"},
     }
-    for before, after in substitutions.items():
-        theme = theme.replace(before, after)
-    theme_path.write_text(theme, 'utf-8')
+    for relative_path, substitutions in color_updates.items():
+        path = base / relative_path
+        content = path.read_text('utf-8')
+        for before, after in substitutions.items():
+            content = content.replace(before, after)
+        path.write_text(content, 'utf-8')
 
 def main() -> None:
     parser = argparse.ArgumentParser(description='Install pinned upstream modules and Risq UI')
