@@ -14,9 +14,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 MODULES = ROOT / 'modules'
 SOURCES = {
-    'analytics': ('https://github.com/nikitapantyukhin/npv-analytics.git', '6836b5be7a0c12f946e6aec47781e571f5fdacae'),
+    'analytics': ('https://github.com/nikitapantyukhin/npv-analytics.git', '45d1d029cd0463a93efc8bc24c30c947c98a2b19'),
     'curves': ('https://github.com/miniMlena/QuantumTeam.git', 'b2ba2d72308e2e12385041ad3582c22c6cd1eef9'),
-    'cashflow': ('https://github.com/delusssion/nosnitches-cashflow.git', '23bbcb18969c74f45579c2dea962bc70bb56af96'),
+    'cashflow': ('https://github.com/delusssion/nosnitches-cashflow.git', '4689f297a7c10fa0faa6c59337371d07f8798c26'),
 }
 
 
@@ -98,7 +98,7 @@ def overlay_frontend() -> None:
     main_path.write_text(main, encoding='utf-8')
 
     index_path = base / 'index.html'
-    html = index_path.read_text(encoding='utf-8').replace('NPV Analytics', 'Risq — Economic Capital')
+    html = index_path.read_text(encoding='utf-8').replace('NPV Analytics', 'Risq - Economic Capital')
     html = html.replace('content="#0C0C0C"', 'content="#eaf7fc"')
     index_path.write_text(html, encoding='utf-8')
 

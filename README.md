@@ -1,4 +1,4 @@
-# Risq — integrated IRRBB prototype
+# Risq - integrated IRRBB prototype
 
 Risq combines **QuantumTeam** (MOEX yield curves and Basel stress scenarios), **nosnitches-cashflow** (Rust cashflow generation) and **npv-analytics** (portfolio generation, PV/NPV and scenario attribution) behind one React interface. The integration is an educational prototype. The input portfolios are synthetic.
 
@@ -7,8 +7,8 @@ Risq combines **QuantumTeam** (MOEX yield curves and Basel stress scenarios), **
 | Module | GitHub | Commit |
 |---|---|---|
 | Curves | https://github.com/miniMlena/QuantumTeam | `b2ba2d72308e2e12385041ad3582c22c6cd1eef9` |
-| Cashflows | https://github.com/delusssion/nosnitches-cashflow | `23bbcb18969c74f45579c2dea962bc70bb56af96` |
-| Analytics | https://github.com/nikitapantyukhin/npv-analytics | `6836b5be7a0c12f946e6aec47781e571f5fdacae` |
+| Cashflows | https://github.com/delusssion/nosnitches-cashflow | `4689f297a7c10fa0faa6c59337371d07f8798c26` |
+| Analytics | https://github.com/nikitapantyukhin/npv-analytics | `45d1d029cd0463a93efc8bc24c30c947c98a2b19` |
 | External reference | https://github.com/F14my/cashflow-rs | `46e53d23a4e0dff6c26b1d3f4ce3f1a21d72248d` (review only) |
 
 No business calculations have been replaced with F14my's algorithm. The new official archive is a new independent numerical acceptance dataset.
