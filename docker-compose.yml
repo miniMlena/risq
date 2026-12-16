@@ -4,12 +4,12 @@ services:
     image: postgres:16-alpine
     command: ["postgres", "-c", "timezone=Europe/Moscow", "-c", "log_timezone=Europe/Moscow"]
     environment:
-      POSTGRES_DB: quantum
-      POSTGRES_USER: quantum
-      POSTGRES_PASSWORD: ${QUANTUM_POSTGRES_PASSWORD:-quantum}
+      POSTGRES_DB: ${QUANTUM_POSTGRES_DB:-quantum}
+      POSTGRES_USER: ${QUANTUM_POSTGRES_USER:-quantum}
+      POSTGRES_PASSWORD: ${QUANTUM_POSTGRES_PASSWORD:?Set password in .env}
     volumes: [quantum-postgres:/var/lib/postgresql/data]
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U quantum -d quantum"]
+      test: ["CMD-SHELL", "pg_isready -U ${QUANTUM_POSTGRES_USER:-quantum} -d ${QUANTUM_POSTGRES_DB:-quantum}"]
       interval: 5s
       timeout: 3s
       retries: 20
@@ -19,7 +19,7 @@ services:
       dockerfile: Dockerfile
     command: ["uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "8000"]
     environment:
-      DATABASE_URL: postgresql+psycopg://quantum:${QUANTUM_POSTGRES_PASSWORD:-quantum}@quantum-postgres:5432/quantum
+      DATABASE_URL: postgresql+psycopg://${QUANTUM_POSTGRES_USER:-quantum}:${QUANTUM_POSTGRES_PASSWORD:?Set password in .env}@quantum-postgres:5432/${QUANTUM_POSTGRES_DB:-quantum}
       ASSISTANT_PROVIDER: ${ASSISTANT_PROVIDER:-yandex}
       YANDEX_API_KEY: ${YANDEX_API_KEY:-}
       YANDEX_FOLDER_ID: ${YANDEX_FOLDER_ID:-}
