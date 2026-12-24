@@ -14,7 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 MODULES = ROOT / 'modules'
 SOURCES = {
-    'analytics': ('https://github.com/nikitapantyukhin/npv-analytics.git', '45d1d029cd0463a93efc8bc24c30c947c98a2b19'),
+    'analytics': ('https://github.com/nikitapantyukhin/npv-analytics.git', '617ea8811bc78d96ace292004ebd6fdd168e1730'),
     'curves': ('https://github.com/miniMlena/QuantumTeam.git', 'b2ba2d72308e2e12385041ad3582c22c6cd1eef9'),
     'cashflow': ('https://github.com/delusssion/nosnitches-cashflow.git', '4689f297a7c10fa0faa6c59337371d07f8798c26'),
 }
