@@ -69,6 +69,9 @@ services:
       - path: .env
         required: false
     environment: &risq-environment
+      # Provider keys belong to quantum. Override values inherited from .env.
+      YANDEX_API_KEY: ""
+      DEEPSEEK_API_KEY: ""
       DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-npv}:${POSTGRES_PASSWORD:-npv}@postgres:5432/${POSTGRES_DB:-npv}
       REDIS_URL: redis://redis:6379/0
       TASK_MODE: rq
