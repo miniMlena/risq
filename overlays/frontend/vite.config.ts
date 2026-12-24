@@ -12,7 +12,7 @@ export default defineConfig({
     strictPort: true,
     proxy: {
       '/quantum/': {...quantum, rewrite: path => path.replace(/^\/quantum/, '')},
-      '^/(curves-ui\\.(css|js)|ui-shell\\.js|t1\\.png|favicon\\.ico)$': quantum,
+      '^/(curves-ui\\.(css|js)|assistant\\.js|assistant-drawer\\.css|ui-shell\\.js|t1\\.png|favicon\\.ico)$': quantum,
       '/api/v1/': quantum,
       '/api/': {target: 'http://127.0.0.1:8000', changeOrigin: true},
     },
