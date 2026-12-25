@@ -1,0 +1,329 @@
+:root {
+  color-scheme: light;
+  --color-bg: #eaf7fc;
+  --color-sidebar: #fff;
+  --color-topbar: #fff;
+  --color-card: #fff;
+  --color-card2: #eff9fc;
+  --color-field: #f7fbfd;
+  --color-border: #d5e7ee;
+  --color-border-strong: #cddce5;
+  --color-foreground: #101c2c;
+  --color-muted: #506178;
+  --color-faint: #5e7086;
+  --color-lime: #00aae7;
+  --color-lime-deep: #009ed8;
+  --color-green: #147357;
+  --color-red: #b52e4b;
+  --color-amber: #8b5914;
+  --color-olive: #005675;
+  --color-steel: #708ca2;
+  --color-ink: #101c2c;
+  --shadow-lime-glow: 0 0 0 3px rgb(22 135 177 / 18%);
+  --risq-accent-ink: #005675;
+  --risq-accent-tint: #e1f6fd;
+  --risq-focus: #1687b1;
+  --risq-gutter: clamp(1rem, 3.35vw, 3.2rem);
+  --risq-card-shadow: 0 2px 6px rgb(22 53 89 / 5%);
+}
+
+body {
+  background: var(--color-bg);
+  font-size: 0.875rem;
+}
+
+* { scrollbar-color: #a7c3d0 transparent; }
+*::-webkit-scrollbar-thumb { background: #a7c3d0; }
+
+:where(a, button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--risq-focus);
+  outline-offset: 3px;
+}
+
+.text-lime,
+[class~="hover:text-lime"]:hover { color: var(--risq-accent-ink); }
+
+:is(button, a, label).bg-lime {
+  color: #fff;
+  background-color: var(--color-lime);
+}
+
+:is(button, a, label).bg-lime:hover:not(:disabled) { background-color: var(--color-lime-deep); }
+
+.risq-workspace { min-height: 100dvh; }
+
+.risq-container {
+  width: min(100%, 93rem);
+  margin-inline: auto;
+  padding-inline: var(--risq-gutter);
+}
+
+.risq-header { background: var(--color-topbar); }
+
+.risq-topbar {
+  display: flex;
+  min-height: 4.5rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 1.5rem;
+  padding-block: 0.75rem;
+}
+
+.risq-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex: none;
+  color: var(--color-foreground);
+  font-size: 1.23rem;
+  font-weight: 720;
+  letter-spacing: -0.035em;
+}
+
+.risq-brand img { display: block; width: 4.25rem; height: auto; }
+.risq-brand span { border-inline-start: 1px solid var(--color-border); padding-inline-start: 0.85rem; }
+
+.risq-topbar-actions,
+.risq-integrations {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.risq-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.65rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  font-size: 0.7rem;
+  white-space: nowrap;
+  color: var(--color-muted);
+}
+
+.risq-status::before {
+  content: '';
+  width: 0.4rem;
+  height: 0.4rem;
+  margin-inline-end: 0.15rem;
+  border-radius: 50%;
+  background: var(--color-faint);
+}
+
+.risq-status[data-status="Доступно"]::before { background: var(--color-green); }
+.risq-status[data-status="Недоступно"]::before { background: var(--color-red); }
+.risq-status > span:first-child { font-weight: 680; color: var(--color-foreground); }
+
+.risq-link-button,
+.risq-settings summary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 2.5rem;
+  padding-inline: 0.8rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  background: var(--color-card);
+  color: var(--risq-accent-ink);
+  font-weight: 650;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.risq-link-button:hover,
+.risq-settings summary:hover { background: var(--risq-accent-tint); }
+
+.risq-settings { position: relative; }
+.risq-settings summary { width: 2.5rem; padding: 0; list-style: none; }
+.risq-settings summary::-webkit-details-marker { display: none; }
+
+.risq-settings-panel {
+  position: absolute;
+  z-index: 20;
+  inset: calc(100% + 0.45rem) 0 auto auto;
+  min-width: 13.5rem;
+  padding: 0.85rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  background: var(--color-card);
+  box-shadow: var(--risq-card-shadow);
+}
+
+.risq-settings-panel label { display: flex; align-items: center; gap: 0.6rem; }
+.risq-settings-panel input { accent-color: var(--risq-focus); }
+.risq-portfolio-select { width: min(11rem, 28vw); text-overflow: ellipsis; }
+
+.risq-search {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.5rem;
+  width: 10.75rem;
+  padding-inline: 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  background: var(--color-field);
+  color: var(--color-muted);
+}
+
+.risq-search:focus-within { border-color: var(--risq-focus); }
+.risq-search input { min-width: 0; width: 100%; background: transparent; font-size: 0.8rem; }
+.risq-search button { display: grid; place-items: center; cursor: pointer; }
+.risq-search button:hover { color: var(--risq-accent-ink); }
+
+.risq-nav-row { border-block: 1px solid var(--color-border); }
+
+.risq-nav {
+  display: flex;
+  gap: 0.3rem;
+  padding-block: 0.45rem;
+  overflow-x: auto;
+}
+
+.risq-nav a {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  gap: 0.45rem;
+  min-height: 2.65rem;
+  padding-inline: clamp(0.65rem, 1vw, 0.95rem);
+  border-radius: 0.65rem;
+  color: var(--color-muted);
+  font-size: 0.84rem;
+  font-weight: 620;
+  white-space: nowrap;
+}
+
+.risq-nav a:hover { background: var(--color-card2); color: var(--color-foreground); }
+.risq-nav a[aria-current="page"] { background: var(--risq-accent-tint); color: var(--risq-accent-ink); }
+.risq-nav a:focus-visible { outline-offset: -2px; }
+
+.risq-skip-link {
+  position: absolute;
+  z-index: 30;
+  inset: 0.75rem auto auto 1rem;
+  padding: 0.6rem 0.85rem;
+  background: var(--color-card);
+  color: var(--risq-accent-ink);
+  transform: translateY(-200%);
+}
+
+.risq-skip-link:focus { transform: none; }
+
+.risq-main { padding-block: clamp(1.35rem, 2.8vw, 2.6rem) 2.8rem; }
+
+.risq-main h1 {
+  font-size: clamp(2rem, 3.7vw, 3.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+  overflow-wrap: anywhere;
+}
+
+.risq-main .risq-page-crumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-block-end: 0.6rem;
+  color: var(--color-muted);
+  font-size: 0.72rem;
+  font-weight: 680;
+  letter-spacing: 0.105em;
+  text-transform: uppercase;
+}
+
+.risq-page-crumb::before { content: ''; width: 1rem; height: 2px; background: var(--color-lime); }
+.risq-main section.rounded-card { box-shadow: var(--risq-card-shadow); }
+.risq-main section.rounded-card.bg-lime {
+  background: var(--color-card);
+  border: 1px solid #bee3f2;
+}
+.risq-main section.rounded-card.bg-lime [class~="bg-ink/10"].grid {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  color: var(--risq-accent-ink);
+}
+
+.risq-main section.rounded-card:hover { border-color: #a7ccd9; }
+.risq-main :is(section, div)[class~="bg-white/5"] { background: var(--risq-accent-tint); }
+.risq-main [class~="bg-white/6"] { background: var(--color-card2); }
+.risq-main [class~="hover:bg-white/5"]:hover { background: var(--color-card2); }
+
+.skeleton {
+  background-image: linear-gradient(90deg, #eff9fc 25%, #e0f0f7 50%, #eff9fc 75%);
+}
+
+input[type='range'].lime-range::-webkit-slider-runnable-track {
+  background: linear-gradient(to right, var(--color-lime) var(--fill), var(--color-border) var(--fill));
+}
+input[type='range'].lime-range::-webkit-slider-thumb { border-color: var(--color-card); box-shadow: 0 0 0 1px var(--risq-focus); }
+input[type='range'].lime-range::-moz-range-track { background: var(--color-border); }
+input[type='range'].lime-range::-moz-range-thumb { border-color: var(--color-card); }
+
+.risq-quick {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 0.75rem;
+  margin-block: 0 1.5rem;
+}
+
+.risq-quick a {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 4.4rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+  background: var(--color-card);
+  box-shadow: var(--risq-card-shadow);
+  font-weight: 650;
+}
+
+.risq-quick a:hover { border-color: #a7ccd9; color: var(--risq-accent-ink); }
+.risq-quick a svg:first-child { color: var(--risq-accent-ink); }
+.risq-quick a svg:last-child { margin-inline-start: auto; color: var(--color-muted); }
+
+.risq-frame {
+  display: block;
+  width: 100%;
+  height: clamp(38rem, calc(100dvh - 15rem), 64rem);
+  border: 0;
+  border-radius: 1.15rem;
+  background: var(--color-bg);
+}
+
+@media (max-width: 1200px) {
+  .risq-integrations { display: none; }
+}
+
+@media (max-width: 700px) {
+  .risq-topbar { min-height: 3.85rem; gap: 0.65rem; }
+  .risq-brand { gap: 0.55rem; }
+  .risq-brand img { width: 3.5rem; }
+  .risq-brand span { padding-inline-start: 0.55rem; }
+  .risq-search { display: none; }
+  .risq-link-button { padding-inline: 0.55rem; }
+  .risq-nav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.2rem; }
+  .risq-nav a {
+    justify-content: center;
+    flex-direction: column;
+    gap: 0.2rem;
+    min-height: 3.1rem;
+    padding-inline: 0.2rem;
+    font-size: clamp(0.65rem, 2.8vw, 0.8rem);
+    text-align: center;
+    white-space: normal;
+  }
+  .risq-frame { height: clamp(32rem, calc(100dvh - 11rem), 56rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton { animation: none; }
+  .card-hover { transition: none; }
+  .card-hover:hover { transform: none; }
+}
+
+.risq-main .risq-page-crumb { display: none; }

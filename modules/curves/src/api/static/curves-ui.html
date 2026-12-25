@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Кривые и сценарии — Risq</title>
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/curves-ui.css"><link rel="stylesheet" href="/assistant-drawer.css">
+</head>
+<body>
+  <a class="skip-link" href="#workspace">К рабочей области</a>
+  <div class="app-layout">
+    <header class="topbar">
+      <a class="brand" href="/">
+        <img src="/t1.png" alt="Т1" width="540" height="224">
+        <span class="brand-name">Risq</span>
+      </a>
+      <span class="topbar-module">Модуль кривых <span>Процентный риск · IRRBB</span></span>
+    </header>
+    <main id="workspace">
+      <header class="page-heading">
+        <div>
+          <div class="eyebrow"><span></span>ПРОЦЕНТНЫЙ РИСК / IRRBB</div>
+          <h1>Кривые доходности<br>и стресс-сценарии<span class="heading-dot">.</span></h1>
+          <p>От рыночных данных — к понятной картине изменения ставок.</p>
+        </div>
+      </header>
+      <div class="summary-grid" aria-label="Сводка выбранных данных">
+        <div class="summary-item"><span class="summary-label">Торговая дата</span><strong id="summary-date">—</strong><small>Дата выбранного источника</small></div>
+        <div class="summary-item"><span class="summary-label">Горизонт кривой</span><strong id="summary-horizon">—</strong><small>Фактические сроки ставок</small></div>
+        <div class="summary-item"><span class="summary-label">Стресс-сценарии</span><strong id="summary-scenarios">—</strong><small>Доступны в этом снимке</small></div>
+        <div class="summary-item"><span class="summary-label">Источник</span><strong id="summary-source">—</strong><small id="summary-version">Ожидание данных</small></div>
+      </div>
+      <div class="workspace-grid">
+        <section id="source-panel" class="source-panel">
+          <div class="section-heading"><h2>Источник данных</h2><span class="section-index">01</span></div>
+          <p class="section-description">Загрузите кривую MOEX или откройте сохранённую версию.</p>
+          <div class="controls source-controls"><label for="date">Торговая дата<input id="date" type="date"></label><label class="checkbox-label"><input id="refresh" type="checkbox"><span>Принудительно запросить MOEX</span></label><button id="calculate" class="button-primary">Построить кривые <span aria-hidden="true">↗</span></button><button id="latest" class="button-secondary">Последний снимок из БД</button></div>
+          <div class="panel-divider"></div>
+          <div class="controls history-controls"><label for="history">История снимков<select id="history"></select></label><button id="open" class="button-secondary">Открыть снимок</button><button id="rebuild" class="button-text">↻ Пересчитать выбранный снимок</button></div>
+          <div class="source-status"><p id="status" role="status" aria-live="polite">Загрузка данных…</p><p id="source"></p></div>
+        </section>
+        <section id="comparison" class="comparison-panel">
+          <div class="section-heading"><div><div class="eyebrow small">АНАЛИЗ СЦЕНАРИЕВ</div><h2>Сравнение кривых</h2></div><span class="subtle-tag">Ставки, % годовых</span></div>
+          <p class="section-description">Выберите сценарии, чтобы сравнить их с базовой кривой.</p>
+          <div id="choices" class="controls scenario-choices"></div>
+          <div id="chart" class="chart-area"><div class="chart-empty">Загружаем сохранённые кривые…</div></div><p id="hover" class="chart-hover muted" aria-live="polite">Наведите на точку, чтобы увидеть ставку и срок</p>
+          <div class="export-row"><div><span class="export-label">ЭКСПОРТ ДАННЫХ</span><p>Экспорт рыночных кривых дисконтирования</p></div><div id="downloads" class="controls"></div></div>
+          <details class="points-details"><summary>Значения по срокам<span aria-hidden="true">＋</span></summary><div class="scroll"><table id="points" aria-label="Ставки кривых по срокам"></table></div></details>
+        </section>
+      </div>
+      <div class="secondary-grid">
+        <section id="parameters-panel"><div class="section-heading"><div><div class="eyebrow small">ПРОЗРАЧНОСТЬ РАСЧЁТА</div><h2>Параметры MOEX</h2></div><span class="section-index">02</span></div><p id="param-note" class="section-description">Параметры модели выбранного снимка.</p><div class="scroll params-scroll"><table id="params" aria-label="Исходные параметры MOEX"></table></div></section>
+        <section id="scenario-panel"><div class="section-heading"><div><div class="eyebrow small">СВОЙ СТРЕСС-ТЕСТ</div><h2>Новый сценарий</h2></div><span class="section-index">03</span></div><p class="section-description">Задайте сдвиги на опорных сроках. Между точками — линейная интерполяция.</p><form id="scenario-form"><div class="controls scenario-fields"><label for="code">Код сценария<input id="code" required pattern="[a-zA-Z][a-zA-Z0-9_]{0,39}" placeholder="my_stress"></label><label for="name">Название<input id="name" required maxlength="100" placeholder="Например, рост длинных ставок"></label></div><div class="shift-labels"><span>Срок, лет</span><span>Сдвиг, б.п.</span></div><div id="shifts"></div><div class="controls scenario-actions"><button type="button" id="add" class="button-text">＋ Добавить точку</button><button type="submit" class="button-primary">Создать и пересчитать ↗</button></div></form></section>
+      </div>
+      <footer class="page-footer"><span>Данные MOEX · Стресс-тестирование IRRBB</span></footer>
+    </main>
+  </div>
+  <button id="assistant-toggle" type="button" aria-haspopup="dialog" aria-controls="assistant-dialog"><span class="assistant-spark" aria-hidden="true">✦</span> ИИ-помощник <span class="assistant-arrow" aria-hidden="true">↗</span></button>
+  <dialog id="assistant-dialog" class="assistant-panel" aria-labelledby="assistant-title">
+      <div class="assistant-heading">
+        <div><h2 id="assistant-title">Помощник по кривым</h2>
+          <p class="muted">Объясняет выбранные данные MOEX и стресс-сценарии. Только модуль кривых.</p></div>
+        <div class="assistant-toolbar"><button id="assistant-clear" type="button">Очистить</button><button id="assistant-close" type="button" aria-label="Закрыть чат">Закрыть</button></div>
+      </div>
+      <p id="assistant-context" class="assistant-context">Откройте снимок из базы данных.</p>
+      <label class="assistant-scenario-label">Сценарий для вопроса<select id="assistant-scenario"></select></label>
+      <div class="assistant-examples" aria-label="Примеры вопросов">
+        <button type="button" data-curve-question="Как изменилась ставка на тридцать лет?">Ставка на 30 лет</button>
+        <button type="button" data-curve-question="Объясни выбранный сценарий кривой.">Объяснить сценарий</button>
+        <button type="button" data-curve-question="Что означают поля CSV кривых?">Что находится в CSV?</button>
+      </div>
+      <div id="assistant-messages" class="assistant-messages" role="log" aria-label="Переписка с помощником" aria-live="polite">
+        <p class="muted assistant-welcome">Выберите сценарии на графике и задайте вопрос. Ответы привязаны к дате снимка, а не к сегодняшнему рынку.</p>
+      </div>
+      <form id="assistant-form">
+        <label for="assistant-question">Ваш вопрос о кривых</label>
+        <textarea id="assistant-question" rows="3" minlength="3" maxlength="2000" required placeholder="Например: чем стрессовая кривая отличается от базовой?"></textarea>
+        <div class="assistant-actions"><span id="assistant-state" role="status"></span><button id="assistant-send" type="submit" disabled>Спросить</button></div>
+      </form>
+    </dialog>
+  <script src="/curves-ui.js"></script><script src="/ui-shell.js"></script><script src="/assistant.js"></script>
+</body></html>

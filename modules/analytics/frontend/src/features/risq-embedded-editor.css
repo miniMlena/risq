@@ -1,0 +1,65 @@
+.app-layout > .topbar,
+.app-layout .page-heading,
+.app-layout .page-footer,
+.app-layout .section-index,
+.app-layout .section-heading .eyebrow,
+#assistant-dialog .assistant-heading p {
+  display: none;
+}
+
+.app-layout main {
+  padding: 3px 4px 1.5rem;
+}
+
+.app-layout .workspace-grid {
+  grid-template-columns: minmax(15rem, 0.9fr) minmax(0, 2fr);
+}
+
+#assistant-dialog[open] {
+  width: min(640px, 100vw);
+  gap: 8px;
+  padding-block: 16px;
+}
+
+#assistant-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 4px 10px;
+  flex-shrink: 0;
+}
+
+#assistant-form label {
+  grid-column: 1 / -1;
+}
+
+#assistant-question {
+  grid-area: 2 / 1;
+  height: 48px;
+  min-height: 48px;
+  margin: 0;
+  padding: 8px 10px;
+}
+
+#assistant-form .assistant-actions {
+  display: contents;
+}
+
+#assistant-send {
+  grid-area: 2 / 2;
+  min-height: 48px;
+}
+
+#assistant-state {
+  grid-area: 3 / 1 / 4 / -1;
+}
+
+#assistant-state:empty {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .app-layout .workspace-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

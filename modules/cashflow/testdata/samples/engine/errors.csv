@@ -1,0 +1,17 @@
+deal_id,severity,code,field,message
+13,warning,DUPLICATE_PRINCIPAL_IN_MONTH,regular_payment_rule_period_cd,несколько платежей тела в месяце 2023-04 (месяцев с повтором: 1); схлопывает --clamp-monthly (H11)
+14,warning,DUPLICATE_PRINCIPAL_IN_MONTH,regular_payment_rule_period_cd,несколько платежей тела в месяце 2023-04 (месяцев с повтором: 1); схлопывает --clamp-monthly (H11)
+20,warning,SCHEDULE_SUM_MISMATCH,principal_payment,график 1106179.00 ≠ остатку 1047077.30 (H9); разница уходит в close_payment
+22,warning,DUPLICATE_PRINCIPAL_IN_MONTH,regular_payment_rule_period_cd,несколько платежей тела в месяце 2023-04 (месяцев с повтором: 1); схлопывает --clamp-monthly (H11)
+23,warning,DUPLICATE_PRINCIPAL_IN_MONTH,regular_payment_rule_period_cd,несколько платежей тела в месяце 2023-05 (месяцев с повтором: 1); схлопывает --clamp-monthly (H11)
+25,warning,FLOAT_NO_REPRICING,repricing_rule_period_cd,ставка зафиксирована на дату сделки
+32,error,UNSUPPORTED_CURRENCY,currency_id,"валюта «USD», считаем только RUB"
+34,warning,FLOAT_NO_REPRICING,repricing_rule_period_cd,ставка зафиксирована на дату сделки
+36,warning,FLOAT_NO_REPRICING,repricing_rule_period_cd,ставка зафиксирована на дату сделки
+44,warning,SCHEDULE_SUM_MISMATCH,principal_payment,график 224204.18 ≠ остатку 224204.19 (H9); разница уходит в close_payment
+51,warning,DUPLICATE_PRINCIPAL_IN_MONTH,regular_payment_rule_period_cd,несколько платежей тела в месяце 2023-04 (месяцев с повтором: 1); схлопывает --clamp-monthly (H11)
+52,warning,DUPLICATE_PRINCIPAL_IN_MONTH,regular_payment_rule_period_cd,несколько платежей тела в месяце 2023-04 (месяцев с повтором: 1); схлопывает --clamp-monthly (H11)
+53,warning,DUPLICATE_PRINCIPAL_IN_MONTH,regular_payment_rule_period_cd,несколько платежей тела в месяце 2023-04 (месяцев с повтором: 1); схлопывает --clamp-monthly (H11)
+54,warning,SCHEDULE_SUM_MISMATCH,principal_payment,график 850085.26 ≠ остатку 9020721.21 (H9); разница уходит в close_payment
+54,warning,DUPLICATE_PRINCIPAL_IN_MONTH,principal_payment,несколько платежей тела в месяце 2023-01 (месяцев с повтором: 1); схлопывает --clamp-monthly (H11)
+55,warning,FLOAT_NO_REPRICING,repricing_rule_period_cd,ставка зафиксирована на дату сделки

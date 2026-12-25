@@ -1,0 +1,35 @@
+{
+  "buckets": [
+    { "bucket": 1,  "product": "MORTGAGE",      "variant": "30y",   "discriminator": "ANN",    "volume": 200000000, "deal_count": 20, "term_months": 360, "interest_rate": 0.16,  "behavior_model_cd": "PREPAYMENT_MORTGAGE" },
+    { "bucket": 1,  "product": "IT_MORTGAGE",   "variant": "15y",   "discriminator": "ANN",    "volume": 80000000,  "deal_count": 10, "term_months": 180, "interest_rate": 0.06,  "behavior_model_cd": "PREPAYMENT_MORTGAGE" },
+    { "bucket": 1,  "product": "AUTO_LOAN",     "variant": "std",   "discriminator": "ANN",    "volume": 45000000,  "deal_count": 15, "term_months": 60,  "interest_rate": 0.15,  "behavior_model_cd": "PREPAYMENT_AUTO" },
+    { "bucket": 1,  "product": "CONSUMER_LOAN", "variant": "std",   "discriminator": "ANN",    "volume": 35000000,  "deal_count": 25, "term_months": 36,  "interest_rate": 0.21,  "behavior_model_cd": "PREPAYMENT_CONSUMER" },
+    { "bucket": 1,  "product": "DEPOSIT",       "variant": "1y",    "discriminator": "SIMPLE", "volume": 120000000, "is_liability": true, "deal_count": 10, "term_months": 12, "interest_rate": 0.14 },
+
+    { "bucket": 2,  "product": "MORTGAGE",      "variant": "30y",   "discriminator": "ANN",    "volume": 190000000, "deal_count": 19, "term_months": 360, "interest_rate": 0.165, "behavior_model_cd": "PREPAYMENT_MORTGAGE" },
+    { "bucket": 2,  "product": "IT_MORTGAGE",   "variant": "15y",   "discriminator": "ANN",    "volume": 75000000,  "deal_count": 10, "term_months": 180, "interest_rate": 0.06,  "behavior_model_cd": "PREPAYMENT_MORTGAGE" },
+    { "bucket": 2,  "product": "AUTO_LOAN",     "variant": "std",   "discriminator": "ANN",    "volume": 42000000,  "deal_count": 14, "term_months": 60,  "interest_rate": 0.155, "behavior_model_cd": "PREPAYMENT_AUTO" },
+    { "bucket": 2,  "product": "CONSUMER_LOAN", "variant": "std",   "discriminator": "ANN",    "volume": 32000000,  "deal_count": 20, "term_months": 36,  "interest_rate": 0.215, "behavior_model_cd": "PREPAYMENT_CONSUMER" },
+    { "bucket": 2,  "product": "DEPOSIT",       "variant": "1y",    "discriminator": "SIMPLE", "volume": 130000000, "is_liability": true, "deal_count": 10, "term_months": 12, "interest_rate": 0.145 },
+
+    { "bucket": 3,  "product": "MORTGAGE",      "variant": "30y",   "discriminator": "ANN",    "volume": 180000000, "deal_count": 18, "term_months": 360, "interest_rate": 0.17,  "behavior_model_cd": "PREPAYMENT_MORTGAGE" },
+    { "bucket": 3,  "product": "DEPOSIT",       "variant": "1y",    "discriminator": "SIMPLE", "volume": 140000000, "is_liability": true, "deal_count": 10, "term_months": 12, "interest_rate": 0.15 },
+
+    { "bucket": 4,  "product": "MORTGAGE",      "variant": "30y",   "discriminator": "ANN",    "volume": 175000000, "deal_count": 18, "term_months": 360, "interest_rate": 0.17,  "behavior_model_cd": "PREPAYMENT_MORTGAGE" },
+    { "bucket": 4,  "product": "AUTO_LOAN",     "variant": "std",   "discriminator": "ANN",    "volume": 40000000,  "deal_count": 12, "term_months": 60,  "interest_rate": 0.16,  "behavior_model_cd": "PREPAYMENT_AUTO" },
+
+    { "bucket": 5,  "product": "MORTGAGE",      "variant": "30y",   "discriminator": "ANN",    "volume": 170000000, "deal_count": 17, "term_months": 360, "interest_rate": 0.17,  "behavior_model_cd": "PREPAYMENT_MORTGAGE" },
+    { "bucket": 5,  "product": "CONSUMER_LOAN", "variant": "std",   "discriminator": "ANN",    "volume": 30000000,  "deal_count": 20, "term_months": 36,  "interest_rate": 0.22,  "behavior_model_cd": "PREPAYMENT_CONSUMER" },
+
+    { "bucket": 6,  "product": "MORTGAGE",      "variant": "30y",   "discriminator": "ANN",    "volume": 165000000, "deal_count": 16, "term_months": 360, "interest_rate": 0.17,  "behavior_model_cd": "PREPAYMENT_MORTGAGE" },
+    { "bucket": 6,  "product": "DEPOSIT",       "variant": "1y",    "discriminator": "SIMPLE", "volume": 150000000, "is_liability": true, "deal_count": 10, "term_months": 12, "interest_rate": 0.155 },
+
+    { "bucket": 7,  "product": "MORTGAGE",      "variant": "30y",   "discriminator": "ANN",    "volume": 160000000, "deal_count": 16, "term_months": 360, "interest_rate": 0.165, "behavior_model_cd": "PREPAYMENT_MORTGAGE" },
+    { "bucket": 8,  "product": "MORTGAGE",      "variant": "30y",   "discriminator": "ANN",    "volume": 160000000, "deal_count": 16, "term_months": 360, "interest_rate": 0.165, "behavior_model_cd": "PREPAYMENT_MORTGAGE" },
+    { "bucket": 9,  "product": "MORTGAGE",      "variant": "30y",   "discriminator": "ANN",    "volume": 165000000, "deal_count": 16, "term_months": 360, "interest_rate": 0.16,  "behavior_model_cd": "PREPAYMENT_MORTGAGE" },
+    { "bucket": 10, "product": "MORTGAGE",      "variant": "30y",   "discriminator": "ANN",    "volume": 170000000, "deal_count": 17, "term_months": 360, "interest_rate": 0.16,  "behavior_model_cd": "PREPAYMENT_MORTGAGE" },
+    { "bucket": 11, "product": "MORTGAGE",      "variant": "30y",   "discriminator": "ANN",    "volume": 180000000, "deal_count": 18, "term_months": 360, "interest_rate": 0.155, "behavior_model_cd": "PREPAYMENT_MORTGAGE" },
+    { "bucket": 12, "product": "MORTGAGE",      "variant": "30y",   "discriminator": "ANN",    "volume": 190000000, "deal_count": 19, "term_months": 360, "interest_rate": 0.155, "behavior_model_cd": "PREPAYMENT_MORTGAGE" },
+    { "bucket": 12, "product": "DEPOSIT",       "variant": "1y",    "discriminator": "SIMPLE", "volume": 160000000, "is_liability": true, "deal_count": 10, "term_months": 12, "interest_rate": 0.145 }
+  ]
+}

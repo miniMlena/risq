@@ -1,0 +1,20 @@
+[package]
+name = "cfgen"
+description = "CLI калькулятора денежных потоков поверх cfcore"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "cfgen"
+path = "src/main.rs"
+
+[dependencies]
+cfcore = { path = "../cfcore" }
+anyhow.workspace = true
+chrono.workspace = true
+clap.workspace = true
+csv.workspace = true
+rayon.workspace = true
+serde.workspace = true
+serde_json.workspace = true

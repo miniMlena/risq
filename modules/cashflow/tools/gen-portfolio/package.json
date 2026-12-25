@@ -1,0 +1,22 @@
+{
+  "name": "gen-portfolio",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Генератор синтетического портфеля сделок (формат 1 docs/CONTRACT.md)",
+  "scripts": {
+    "gen": "tsx src/cli.ts",
+    "gen:bank": "tsx src/cli.ts --profile bank --n 1500000 --seed 42 --out ../../testdata/synthetic/deals_bank_1_5m.csv",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test src/*.test.ts"
+  },
+  "dependencies": {
+    "commander": "^15.0.0",
+    "csv-stringify": "^6.9.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.5",
+    "tsx": "^4.23.15",
+    "typescript": "~5.9"
+  }
+}
