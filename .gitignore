@@ -9,3 +9,5 @@ __pycache__/
 # Expert-provided datasets are not automatically published in a public repository.
 reference/fixtures/
 reference/out/
+
+*.patch
